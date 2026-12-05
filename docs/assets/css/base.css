@@ -240,3 +240,115 @@ body > nav a[aria-current="page"] {
   color: var(--superficie);
   border-color: var(--primario);
 }
+
+/* ---------------------------------------------------------------------
+   7. Distribución general con Grid
+      El main se centra con un ancho máximo (estrategia híbrida). En la
+      portada, que tiene <aside>, desde 64em el lateral va a la derecha.
+   --------------------------------------------------------------------- */
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--e3) var(--e2);
+}
+
+@media (width >= 64em) {
+  main:has(> aside) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    column-gap: var(--e4);
+    align-items: start;
+  }
+
+  main > aside {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    position: sticky;
+    top: var(--e2);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   8. Contenido: secciones, listas, cita y lateral
+   --------------------------------------------------------------------- */
+main section {
+  margin-bottom: var(--e4);
+}
+
+main p,
+main li {
+  max-width: 65ch;
+}
+
+dfn {
+  font-style: italic;
+  font-weight: 600;
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+blockquote {
+  margin: var(--e3) 0;
+  padding: var(--e2) var(--e3);
+  background-color: var(--superficie);
+  border-left: 4px solid var(--primario);
+  border-radius: 0 var(--radio) var(--radio) 0;
+  max-width: 65ch;
+}
+
+blockquote p {
+  margin: 0;
+}
+
+main > aside {
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--primario);
+  border-radius: var(--radio);
+  padding: var(--e3);
+  margin-bottom: var(--e3);
+}
+
+main > aside h2,
+main > aside h3 {
+  font-size: 1.2rem;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* ---------------------------------------------------------------------
+   9. Pie
+   --------------------------------------------------------------------- */
+body > footer {
+  background-color: var(--cabecera-fondo);
+  color: var(--cabecera-texto);
+  padding: var(--e3) var(--e2);
+  margin-top: var(--e4);
+  font-size: 0.9rem;
+}
+
+body > footer address,
+body > footer p {
+  max-width: 72rem;
+  margin: 0 auto var(--e1);
+  font-style: normal;
+}
+
+body > footer a {
+  color: var(--acento);
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+/* ---------------------------------------------------------------------
+   10. Preferencias del usuario
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
