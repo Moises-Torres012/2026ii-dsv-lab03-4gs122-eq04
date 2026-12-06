@@ -12,28 +12,25 @@
    --------------------------------------------------------------------- */
 
 div[role="region"] {
-  overflow-x: auto;                       
+  overflow-x: auto;
   margin-bottom: var(--e3);
   border: 1px solid var(--borde);
   border-radius: var(--radio);
   background-color: var(--superficie);
 }
 
-
-
 /* ---------------------------------------------------------------------
    2. Tabla, título y celdas
    --------------------------------------------------------------------- */
-
 table {
   width: 100%;
-  min-width: 40rem;                       
+  min-width: 40rem;
   border-collapse: collapse;
 }
 
 caption {
   padding: var(--e2);
-  font-family: var(--fuente-titulo);      
+  font-family: var(--fuente-titulo);
   font-size: 1.125rem;
   font-weight: 700;
   text-align: left;
@@ -47,14 +44,11 @@ td {
   vertical-align: top;
 }
 
-
-
 /* ---------------------------------------------------------------------
    3. Encabezados de dos niveles y filas alternas
       thead con el color de la cabecera del sitio; el encabezado común
       (scope="colgroup") se centra sobre sus dos columnas.
    --------------------------------------------------------------------- */
-
 thead th {
   background-color: var(--cabecera-fondo);
   color: var(--cabecera-texto);
@@ -73,36 +67,29 @@ tbody tr:nth-child(even) {
   background-color: var(--fila);
 }
 
-
-
 /* ---------------------------------------------------------------------
    4. Columna de títulos fija al desplazarse
-      Cuando el contenedor se desplaza en horizontal, el título del libro
-      se queda a la vista (position: sticky dentro del contenedor). Necesita
+      position: sticky con left: 0 deja el título a la vista; necesita
       fondo opaco para tapar las celdas que pasan por debajo.
    --------------------------------------------------------------------- */
-
 tbody th[scope="row"] {
   position: sticky;
   left: 0;
   z-index: 1;
-  background-color: var(--superficie);                 
-  box-shadow: inset -1px 0 0 var(--borde);             
+  background-color: var(--superficie);
+  box-shadow: inset -1px 0 0 var(--borde);
 }
 
 tbody tr:nth-child(even) th[scope="row"] {
-  background-color: var(--fila);                       
+  background-color: var(--fila);
 }
-
-
 
 /* ---------------------------------------------------------------------
    5. Números y estados
-      Las cantidades se alinean a la derecha y con cifras del mismo
-      ancho, para compararlas en columna. El dato ya está en el texto
-      (0, 3 de 3): el color y el fondo solo lo realzan.
+      Cantidades alineadas a la derecha con cifras del mismo ancho.
+      Los disponibles en 0 y las renovaciones agotadas tienen su dato
+      en el texto (0, 3 de 3): el color y el fondo solo lo realzan.
    --------------------------------------------------------------------- */
-
 /* Cantidades: a la derecha y con cifras del mismo ancho */
 #catalogo tbody td:nth-child(n + 3),
 #mis-prestamos tbody td:last-child,
@@ -132,15 +119,12 @@ tfoot td {
   font-weight: 700;
 }
 
-
-
 /* ---------------------------------------------------------------------
    6. Pie de la tabla
    --------------------------------------------------------------------- */
-
 tfoot th,
 tfoot td {
-  border-top: 2px solid var(--tinta);     /* separa el total del cuerpo */
+  border-top: 2px solid var(--tinta);
   border-bottom: 0;
   font-weight: 700;
 }
